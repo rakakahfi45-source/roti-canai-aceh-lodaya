@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roti Canai: Kuliner Khas Tanah Rencong</title>
+  <style>
+    :root {
+      --bg: #f7f3eb;
+      --surface: #fffdf9;
+      --text: #1c1917;
+      --muted: #57534e;
+      --accent: #a62c14;
+      --accent-bg: #fcf0ed;
+      --spice-gold: #85580f;
+      --border: #dfd6c7;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      max-width: 520px;
+      margin: 0 auto;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .media-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background-color: #ece4d5;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-fallback {
+      display: none;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .media-frame.is-empty .hero-img {
+      display: none;
+    }
+
+    .media-frame.is-empty .media-fallback {
+      display: block;
+    }
+
+    .content {
+      padding: 22px 20px;
+    }
+
+    .doc-header {
+      border-bottom: 2px solid var(--text);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+
+    .origin {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--spice-gold);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.85rem;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 4px;
+      background-color: var(--accent-bg);
+      color: var(--accent);
+      border: 1px solid #ecc6be;
+    }
+
+    .tag.neutral {
+      background-color: #f3efe6;
+      color: #292524;
+      border-color: var(--border);
+    }
+
+    .desc {
+      font-size: 0.96rem;
+      color: var(--text);
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    section {
+      margin-bottom: 22px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.12rem;
+      color: var(--text);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .variants {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 400px) {
+      .variants {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .variant-item {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+
+    .variant-item strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .variant-item span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .specs {
+      list-style: none;
+    }
+
+    .specs li {
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 400px) {
+      .specs li {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+    }
+
+    .specs li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .specs strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .doc-footer {
+      padding: 12px 20px;
+      background-color: #f2ece1;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="media-frame" id="mediaFrame">
+      <!-- Pastikan file roti-canai.webp berada di folder yang sama dengan index.html -->
+      <img
+        src="roti-canai.webp"
+        alt="Roti Canai hangat berlapis keemasan disajikan bersama semangkuk kuah kari kental"
+        width="800"
+        height="450"
+        fetchpriority="high"
+        class="hero-img"
+        onerror="document.getElementById('mediaFrame').classList.add('is-empty')"
+      />
+      <div class="media-fallback" role="status">
+        Foto hidangan belum tersedia (letakkan file <code>roti-canai.webp</code> di folder proyek).
+      </div>
+    </div>
+
+    <div class="content">
+      <header class="doc-header">
+        <p class="origin">Provinsi Aceh &bull; Sarapan &amp; Kudapan</p>
+        <h1>Roti Canai</h1>
+        <div class="tags">
+          <span class="tag">Renyah &amp; Berlapis</span>
+          <span class="tag neutral">Halal</span>
+          <span class="tag neutral">Roti Pipih Panggang</span>
+        </div>
+      </header>
+
+      <div class="desc">
+        <p>
+          Roti Canai (sering juga disebut Roti Cane) adalah roti pipih tanpa ragi yang berakar dari pengaruh kuliner India Selatan dan telah menyatu menjadi sajian sarapan populer di kedai-kedai kopi Aceh.
+        </p>
+        <p>
+          Keistimewaannya terletak pada teknik pengolahan adonan tepung terigu, air, dan lemak (mentega atau minyak samin). Adonan diuleni hingga elastis, diputar dan ditarik tipis di udara, lalu dilipat berulang kali sebelum dipanggang di atas wajan datar panas. Proses pelipatan ini menciptakan lapisan-lapisan tipis yang renyah dan kecokelatan di permukaan luar, namun tetap lembut serta kenyal di bagian dalam.
+        </p>
+        <p>
+          Sebelum disajikan, roti yang baru matang ditepuk-tepuk dengan kedua telapak tangan agar lapisan seratnya terbuka dan mudah disobek, sehingga bumbu kuah dapat meresap sempurna ke sela-sela roti.
+        </p>
+      </div>
+
+      <section aria-labelledby="heading-varian">
+        <h2 id="heading-varian">Cara Penyajian Populer</h2>
+        <div class="variants">
+          <div class="variant-item">
+            <strong>Sajian Gurih</strong>
+            <span>Dicelupkan ke dalam kuah kari kambing, kari daging sapi, atau kuah dal kacang kental.</span>
+          </div>
+          <div class="variant-item">
+            <strong>Sajian Manis</strong>
+            <span>Ditaburi gula pasir, kental manis, keju parut, atau potongan pisang sebagai teman minum kopi.</span>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="heading-komposisi">
+        <h2 id="heading-komposisi">Komposisi &amp; Ciri Khas</h2>
+        <ul class="specs">
+          <li>
+            <strong>Bahan Adonan</strong>
+            <span>Tepung terigu protein tinggi, air hangat, garam, sedikit gula, dan minyak samin atau mentega.</span>
+          </li>
+          <li>
+            <strong>Teknik Masak</strong>
+            <span>Ditebar tipis, dilipat berlapis, dipanggang di atas wajan datar (tawa), lalu dikeprak sebelum dihidangkan.</span>
+          </li>
+          <li>
+            <strong>Pelengkap Utama</strong>
+            <span>Kuah kari rempah pekat dengan potongan daging, atau taburan manis untuk versi kudapan.</span>
+          </li>
+          <li>
+            <strong>Pasangan Minuman</strong>
+            <span>Kopi saring Aceh, kopi Sanger, atau teh tarik hangat.</span>
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <footer class="doc-footer">
+      Kartu Informasi Kuliner Nusantara &bull; Provinsi Aceh
+    </footer>
+  </main>
+</body>
+</html>
